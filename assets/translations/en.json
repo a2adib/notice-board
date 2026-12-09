@@ -1,0 +1,10 @@
+{
+  "app": {
+    "title": "Student Notice Board"
+  },
+  "notices": {
+    "title": "Notices",
+    "mark_all_read": "Mark all read",
+    "shell_ready": "Notice board foundation initialized."
+  }
+}
