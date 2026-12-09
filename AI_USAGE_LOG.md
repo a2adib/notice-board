@@ -108,3 +108,19 @@ This file transparently documents the actual user prompts and engineering decisi
 4. **Localization, WCAG Contrast & Live-Toggle Tests:**
    - Added `test/core/localization_and_theme_test.dart` verifying 100% recursive key parity between `en.json` and `bn.json`, `FailureLocalizationExtension` coverage, `NoticeTimeFormatter` edge cases, WCAG AA (`>= 4.5:1`) contrast ratios for Light & Dark themes, and `AppThemeMode` persistence across restarts.
    - Added live English <-> Bangla and Light <-> Dark widget switching verification in `notices_screen_test.dart`.
+
+---
+
+## Phase 6: Final Testing, Visual Evidence, Documentation & Polishing
+
+### Prompt 7
+> `Start phase 6`
+
+### What Was Implemented
+1. **Extended Widget & Restart Persistence Test Coverage:**
+   - Added widget tests for bulk `Mark all read` failure rollback + `RETRY` snackbar recovery, rapid double-tap deduplication on unread `NoticeCard`s, pull-to-refresh repository invocation, `PreferencesAndDebugSheet` one-shot failure switch toggling, and end-to-end UI cold-restart persistence over `SharedPreferences`.
+2. **iOS Simulator Visual Evidence (`docs/screenshots/` & `docs/recordings/`):**
+   - Enabled Flutter Swift Package Manager, built `Runner.app` for the `Dayframe Test iPhone` iOS Simulator, captured all 11 required UI state screenshots (`01_loading_skeleton.png` through `11_error_state_retry.png`), visually inspected every screenshot for layout/Bangla rendering fidelity, and recorded a continuous ~30-second H.264 walkthrough (`docs/recordings/notice_board_demo.mp4`).
+3. **Comprehensive Documentation & Final Quality Gate:**
+   - Authored the complete 15-section `README.md` covering setup, architecture, Mock API contracts, rollback testing guide, localization, architectural decisions, intentionally cut bonus features, and future roadmap.
+   - Executed final `flutter pub get`, `dart run build_runner build`, `dart format .`, `flutter analyze`, and `flutter test`.

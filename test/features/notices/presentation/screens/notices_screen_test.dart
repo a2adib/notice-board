@@ -49,6 +49,10 @@ class WidgetTestNoticeRepository implements NoticeRepository {
   bool failNextSingleSave;
   bool failNextBulkSave;
 
+  int getNoticesCalls = 0;
+  int markSingleCalls = 0;
+  int markAllCalls = 0;
+
   static const List<Notice> _sampleNotices = <Notice>[
     Notice(
       id: 'n_001',
@@ -86,6 +90,7 @@ class WidgetTestNoticeRepository implements NoticeRepository {
   Future<Result<NoticesFeed>> getNotices({
     NoticeFilter filter = NoticeFilter.all,
   }) async {
+    getNoticesCalls++;
     if (loadDelay > Duration.zero) {
       await Future<void>.delayed(loadDelay);
     }
@@ -103,6 +108,7 @@ class WidgetTestNoticeRepository implements NoticeRepository {
 
   @override
   Future<Result<void>> markNoticeAsRead(String noticeId) async {
+    markSingleCalls++;
     if (saveDelay > Duration.zero) {
       await Future<void>.delayed(saveDelay);
     }
@@ -119,6 +125,7 @@ class WidgetTestNoticeRepository implements NoticeRepository {
 
   @override
   Future<Result<int>> markAllNoticesAsRead() async {
+    markAllCalls++;
     if (saveDelay > Duration.zero) {
       await Future<void>.delayed(saveDelay);
     }
@@ -419,6 +426,139 @@ void main() {
 
         final scaffoldContext = tester.element(find.byType(Scaffold));
         expect(Theme.of(scaffoldContext).brightness, Brightness.dark);
+      },
+    );
+
+    testWidgets(
+      'rolls back failed bulk Mark all read, displays snackbar with RETRY, and succeeds on retry',
+      (tester) async {
+        final repo = WidgetTestNoticeRepository(
+          saveDelay: const Duration(milliseconds: 200),
+          failNextBulkSave: true,
+        );
+        await tester.pumpWidget(buildTestApp(repository: repo));
+        await tester.pump();
+        await tester.pumpAndSettle();
+
+        expect(find.text('2'), findsOneWidget);
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('mark_all_read_button')),
+        );
+        await tester.pump();
+
+        // Optimistically all marked read while request is in flight.
+        expect(
+          find.byKey(const ValueKey<String>('new_badge_n_001')),
+          findsNothing,
+        );
+        expect(
+          find.byKey(const ValueKey<String>('new_badge_n_003')),
+          findsNothing,
+        );
+
+        // Bulk save fails after 200ms -> rolls back both unread items + snackbar.
+        await tester.pump(const Duration(milliseconds: 250));
+        await tester.pumpAndSettle();
+
+        expect(
+          find.byKey(const ValueKey<String>('new_badge_n_001')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey<String>('new_badge_n_003')),
+          findsOneWidget,
+        );
+        expect(find.text("Couldn't mark all notices as read"), findsOneWidget);
+        expect(find.text('RETRY'), findsOneWidget);
+
+        // Tap RETRY on snackbar -> succeeds and clears all "New" badges.
+        await tester.tap(find.text('RETRY'));
+        await tester.pump(const Duration(milliseconds: 250));
+        await tester.pumpAndSettle();
+
+        expect(
+          find.byKey(const ValueKey<String>('new_badge_n_001')),
+          findsNothing,
+        );
+        expect(
+          find.byKey(const ValueKey<String>('new_badge_n_003')),
+          findsNothing,
+        );
+        expect(repo.markAllCalls, 2);
+      },
+    );
+
+    testWidgets(
+      'protects against rapid double-taps on an unread notice card and supports pull-to-refresh',
+      (tester) async {
+        final repo = WidgetTestNoticeRepository(
+          saveDelay: const Duration(milliseconds: 300),
+        );
+        await tester.pumpWidget(buildTestApp(repository: repo));
+        await tester.pump();
+        await tester.pumpAndSettle();
+
+        final cardFinder = find.byKey(
+          const ValueKey<String>('notice_card_tap_n_001'),
+        );
+
+        // Rapid double tap while 300ms save request is in flight.
+        await tester.tap(cardFinder);
+        await tester.pump(const Duration(milliseconds: 30));
+        await tester.tap(cardFinder);
+        await tester.pump(const Duration(milliseconds: 350));
+        await tester.pumpAndSettle();
+
+        // Only a single API save request must have been sent, and card stays expanded.
+        expect(repo.markSingleCalls, 1);
+        expect(
+          find.byKey(const ValueKey<String>('notice_body_n_001')),
+          findsOneWidget,
+        );
+
+        // Pull-to-refresh triggers another repository GET fetch.
+        final callsBeforeRefresh = repo.getNoticesCalls;
+        await tester.fling(
+          find.byKey(const ValueKey<String>('notices_list_view')),
+          const Offset(0, 320),
+          1000,
+        );
+        await tester.pumpAndSettle();
+        expect(repo.getNoticesCalls, callsBeforeRefresh + 1);
+      },
+    );
+
+    testWidgets(
+      'PreferencesAndDebugSheet toggles one-shot failure flags cleanly',
+      (tester) async {
+        final repo = WidgetTestNoticeRepository();
+        await tester.pumpWidget(buildTestApp(repository: repo));
+        await tester.pump();
+        await tester.pumpAndSettle();
+
+        // Open the Preferences & Debug bottom sheet from the AppBar action.
+        await tester.tap(
+          find.byKey(const ValueKey<String>('preferences_action_button')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Display Preferences'), findsOneWidget);
+
+        final failLoadSwitch = find.byKey(
+          const ValueKey<String>('debug_fail_next_load_switch'),
+        );
+        await tester.ensureVisible(failLoadSwitch);
+        await tester.tap(failLoadSwitch);
+        await tester.pumpAndSettle();
+
+        final switchWidget = tester.widget<SwitchListTile>(failLoadSwitch);
+        expect(switchWidget.value, isTrue);
+
+        // Toggle back off cleanly and close sheet.
+        await tester.tap(failLoadSwitch);
+        await tester.pumpAndSettle();
+        expect(tester.widget<SwitchListTile>(failLoadSwitch).value, isFalse);
       },
     );
   });
