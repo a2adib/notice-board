@@ -374,5 +374,52 @@ void main() {
         );
       },
     );
+
+    testWidgets(
+      'switches live between English and Bangla and between Light and Dark themes while preserving expanded state',
+      (tester) async {
+        final repo = WidgetTestNoticeRepository();
+        await tester.pumpWidget(buildTestApp(repository: repo));
+        await tester.pump();
+        await tester.pumpAndSettle();
+
+        // Expand unread notice n_001 in English.
+        await tester.tap(
+          find.byKey(const ValueKey<String>('notice_card_tap_n_001')),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text("Tomorrow's Math class moves from 4 PM to 5 PM."),
+          findsOneWidget,
+        );
+
+        // Tap live Bangla toggle ("বাং") -> entire UI and expanded body update in place!
+        await tester.tap(
+          find.byKey(const ValueKey<String>('quick_locale_toggle')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('নোটিশসমূহ'), findsOneWidget);
+        expect(find.text('সব পঠিত করুন'), findsOneWidget);
+        expect(find.text('সব'), findsOneWidget);
+        expect(find.text('অপঠিত'), findsOneWidget);
+        expect(find.text('নতুন'), findsOneWidget);
+        expect(find.text('১'), findsOneWidget);
+        expect(find.text('ক্লাসের সময় পরিবর্তন'), findsOneWidget);
+        expect(
+          find.text('আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।'),
+          findsOneWidget,
+        );
+
+        // Tap live theme toggle -> switches MaterialApp theme brightness cleanly.
+        await tester.tap(
+          find.byKey(const ValueKey<String>('quick_theme_toggle')),
+        );
+        await tester.pumpAndSettle();
+
+        final scaffoldContext = tester.element(find.byType(Scaffold));
+        expect(Theme.of(scaffoldContext).brightness, Brightness.dark);
+      },
+    );
   });
 }

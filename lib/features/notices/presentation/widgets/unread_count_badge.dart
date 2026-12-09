@@ -29,7 +29,8 @@ class UnreadCountBadge extends StatelessWidget {
           ? const SizedBox.shrink(key: ValueKey<String>('unread_badge_empty'))
           : Semantics(
               key: ValueKey<int>(count),
-              label: 'notices.unread_count_semantics'.tr(
+              label: context.tr(
+                'notices.unread_count_semantics',
                 args: <String>[formattedCount],
               ),
               child: Container(
@@ -47,8 +48,6 @@ class UnreadCountBadge extends StatelessWidget {
                   formattedCount,
                   style: context.textTheme.labelSmall?.copyWith(
                     color: context.colorScheme.onPrimary,
-                    fontWeight: FontWeight.w700,
-                    height: 1.1,
                   ),
                 ),
               ),

@@ -26,13 +26,19 @@ class NoticeCard extends StatelessWidget {
 
     final title = notice.localizedTitle(languageCode);
     final body = notice.localizedBody(languageCode);
-    final categoryLabel = notice.category.translationKey.tr();
+    final categoryLabel = context.tr(notice.category.translationKey);
     final formattedTime = NoticeTimeFormatter.formatPublishedTime(
       notice.publishedAt,
       languageCode: languageCode,
-      amLabel: 'notices.time.am'.tr(),
-      pmLabel: 'notices.time.pm'.tr(),
+      amLabel: context.tr('notices.time.am'),
+      pmLabel: context.tr('notices.time.pm'),
     );
+
+    final semanticsHint = isUnread
+        ? context.tr('notices.semantics.unread_card_hint')
+        : isExpanded
+        ? context.tr('notices.semantics.read_card_collapse_hint')
+        : context.tr('notices.semantics.read_card_expand_hint');
 
     final borderRadius = BorderRadius.circular(AppSpacing.radiusLg);
 
@@ -40,6 +46,7 @@ class NoticeCard extends StatelessWidget {
       container: true,
       button: true,
       expanded: isExpanded,
+      hint: semanticsHint,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 220),
         curve: Curves.easeOutCubic,
@@ -103,7 +110,6 @@ class NoticeCard extends StatelessWidget {
                                           fontWeight: isUnread
                                               ? FontWeight.w700
                                               : FontWeight.w500,
-                                          height: 1.35,
                                         ),
                                   ),
                                   const SizedBox(height: AppSpacing.xs),
@@ -112,7 +118,6 @@ class NoticeCard extends StatelessWidget {
                                     style: context.textTheme.bodySmall
                                         ?.copyWith(
                                           color: noticeColors.metadataText,
-                                          height: 1.35,
                                         ),
                                   ),
                                 ],
@@ -171,7 +176,6 @@ class NoticeCard extends StatelessWidget {
                                         style: context.textTheme.bodyMedium
                                             ?.copyWith(
                                               color: noticeColors.bodyText,
-                                              height: 1.55,
                                             ),
                                       ),
                                     ],
@@ -209,11 +213,9 @@ class _NewNoticeBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
       ),
       child: Text(
-        'notices.new_badge'.tr(),
+        context.tr('notices.new_badge'),
         style: context.textTheme.labelSmall?.copyWith(
           color: noticeColors.newBadgeForeground,
-          fontWeight: FontWeight.w700,
-          height: 1.2,
         ),
       ),
     );

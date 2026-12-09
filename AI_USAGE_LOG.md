@@ -88,3 +88,23 @@ This file transparently documents the actual user prompts and engineering decisi
    - Wired `NoticesScreen` with `RefreshIndicator`, `ResponsiveCenter`, and `ref.listen` rollback snackbars (`"Couldn't mark as read"` / `"Couldn't mark all notices as read"` + `RETRY` action).
 3. **Widget Interaction Tests:**
    - Added 5 end-to-end widget tests in `test/features/notices/presentation/screens/notices_screen_test.dart` covering the 5-second skeleton loading state, in-place expansion & single-accordion collapse, `Unread` filter + `Mark all read` caught-up flow, rollback snackbar `RETRY`, and Error/Empty states.
+
+---
+
+## Phase 5: Localization, Themes & Error Handling
+
+### Prompt 6
+> `Start phase 5`
+
+### What Was Implemented
+1. **Centralized Bilingual Typography (`lib/app/theme/app_typography.dart`):**
+   - Created `AppTypography` with `letterSpacing: 0` (preventing broken OpenType Bangla conjunct shaping) and tuned `1.35`–`1.55` line heights so Bangla vowel signs/matras never clip, wired into `AppTheme.light` and `AppTheme.dark`.
+   - Centralized dark snackbar surface in `AppColors` so zero raw hex colors exist outside `app_colors.dart` and `notice_theme_colors.dart`.
+2. **Reactive `EasyLocalization` Context Subscriptions (`context.tr`) & Screen-Reader Semantics:**
+   - Migrated all widget string lookups to `context.tr(...)` (`Localization.of(context)` `InheritedWidget` subscription) so live `EN` <-> `বাং` switching inside `GoRouter` updates `const` AppBar, cards, badges, empty views, and error views instantaneously while preserving expanded card state.
+   - Added localized screen-reader `Semantics` hints on `NoticeCard` for unread/expand/collapse actions in both English and Bangla.
+3. **Typed Failure-to-Localization Mapping (`lib/core/errors/failure_localization.dart`):**
+   - Mapped `NetworkFailure`, `ServerFailure`, `CacheFailure`, and `UnexpectedFailure` to localized user-friendly error messages while guaranteeing raw exceptions never reach the UI.
+4. **Localization, WCAG Contrast & Live-Toggle Tests:**
+   - Added `test/core/localization_and_theme_test.dart` verifying 100% recursive key parity between `en.json` and `bn.json`, `FailureLocalizationExtension` coverage, `NoticeTimeFormatter` edge cases, WCAG AA (`>= 4.5:1`) contrast ratios for Light & Dark themes, and `AppThemeMode` persistence across restarts.
+   - Added live English <-> Bangla and Light <-> Dark widget switching verification in `notices_screen_test.dart`.

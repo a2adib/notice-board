@@ -22,5 +22,6 @@ abstract final class AppColors {
   static const Color darkPrimaryText = Color(0xFFECFEFF);
   static const Color darkSecondaryText = Color(0xFF94B3C2);
   static const Color darkOutline = Color(0xFF1E3A47);
+  static const Color darkSnackBarSurface = Color(0xFF193240);
   static const Color darkError = Color(0xFFF2555A);
 }

@@ -38,6 +38,9 @@ class NoticesScreen extends ConsumerWidget {
     final status = ref.watch(
       noticesControllerProvider.select((state) => state.status),
     );
+    final loadFailure = ref.watch(
+      noticesControllerProvider.select((state) => state.loadFailure),
+    );
     final unreadCount = ref.watch(unreadNoticesCountProvider);
     final canMarkAll = ref.watch(canMarkAllReadProvider);
     final notifier = ref.read(noticesControllerProvider.notifier);
@@ -50,12 +53,9 @@ class NoticesScreen extends ConsumerWidget {
           children: <Widget>[
             Flexible(
               child: Text(
-                'notices.title'.tr(),
+                context.tr('notices.title'),
                 overflow: TextOverflow.ellipsis,
-                style: context.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: context.colorScheme.onSurface,
-                ),
+                style: context.textTheme.headlineSmall,
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
@@ -73,7 +73,7 @@ class NoticesScreen extends ConsumerWidget {
                 ? () => unawaited(notifier.markAllAsRead())
                 : null,
             child: Text(
-              'notices.mark_all_read'.tr(),
+              context.tr('notices.mark_all_read'),
               style: context.textTheme.labelLarge?.copyWith(
                 color: canMarkAll
                     ? context.colorScheme.primary
@@ -94,6 +94,7 @@ class NoticesScreen extends ConsumerWidget {
           child: switch (status) {
             NoticesStatus.initialLoading => const NoticeSkeletonList(),
             NoticesStatus.failure => NoticesErrorView(
+              failure: loadFailure,
               onRetry: () => unawaited(notifier.retryLoad()),
             ),
             NoticesStatus.loaded => const _LoadedNoticesBody(),
@@ -113,11 +114,11 @@ class NoticesScreen extends ConsumerWidget {
 
     final (message, onRetry) = switch (feedback) {
       MarkSingleReadFailedFeedback(:final noticeId) => (
-        'notices.error.mark_single_failed'.tr(),
+        context.tr('notices.error.mark_single_failed'),
         () => unawaited(notifier.retryMarkNoticeAsRead(noticeId)),
       ),
       MarkAllReadFailedFeedback() => (
-        'notices.error.mark_all_failed'.tr(),
+        context.tr('notices.error.mark_all_failed'),
         () => unawaited(notifier.markAllAsRead()),
       ),
     };
@@ -128,7 +129,7 @@ class NoticesScreen extends ConsumerWidget {
         SnackBar(
           content: Text(message),
           action: SnackBarAction(
-            label: 'common.retry_upper'.tr(),
+            label: context.tr('common.retry_upper'),
             onPressed: onRetry,
           ),
         ),
@@ -214,7 +215,7 @@ class _PreferencesActionButton extends ConsumerWidget {
 
     return IconButton(
       key: const ValueKey<String>('preferences_action_button'),
-      tooltip: 'preferences.tooltip'.tr(),
+      tooltip: context.tr('preferences.tooltip'),
       constraints: const BoxConstraints(
         minWidth: AppSpacing.minTouchTarget,
         minHeight: AppSpacing.minTouchTarget,

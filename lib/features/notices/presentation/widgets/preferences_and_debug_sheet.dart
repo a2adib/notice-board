@@ -65,14 +65,14 @@ class PreferencesAndDebugSheet extends ConsumerWidget {
             children: <Widget>[
               Expanded(
                 child: Text(
-                  'preferences.title'.tr(),
+                  context.tr('preferences.title'),
                   style: context.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
               IconButton(
-                tooltip: 'common.close'.tr(),
+                tooltip: context.tr('common.close'),
                 onPressed: () => Navigator.of(context).pop(),
                 icon: const Icon(Icons.close_rounded),
               ),
@@ -80,7 +80,7 @@ class PreferencesAndDebugSheet extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           Text(
-            'preferences.language_label'.tr(),
+            context.tr('preferences.language_label'),
             style: context.textTheme.labelLarge?.copyWith(
               color: context.colorScheme.onSurfaceVariant,
             ),
@@ -90,11 +90,11 @@ class PreferencesAndDebugSheet extends ConsumerWidget {
             segments: <ButtonSegment<Locale>>[
               ButtonSegment<Locale>(
                 value: AppLocales.english,
-                label: Text('preferences.english'.tr()),
+                label: Text(context.tr('preferences.english')),
               ),
               ButtonSegment<Locale>(
                 value: AppLocales.bangla,
-                label: Text('preferences.bangla'.tr()),
+                label: Text(context.tr('preferences.bangla')),
               ),
             ],
             selected: <Locale>{
@@ -108,7 +108,7 @@ class PreferencesAndDebugSheet extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpacing.lg),
           Text(
-            'preferences.theme_label'.tr(),
+            context.tr('preferences.theme_label'),
             style: context.textTheme.labelLarge?.copyWith(
               color: context.colorScheme.onSurfaceVariant,
             ),
@@ -118,15 +118,15 @@ class PreferencesAndDebugSheet extends ConsumerWidget {
             segments: <ButtonSegment<ThemeMode>>[
               ButtonSegment<ThemeMode>(
                 value: ThemeMode.system,
-                label: Text('preferences.theme_system'.tr()),
+                label: Text(context.tr('preferences.theme_system')),
               ),
               ButtonSegment<ThemeMode>(
                 value: ThemeMode.light,
-                label: Text('preferences.theme_light'.tr()),
+                label: Text(context.tr('preferences.theme_light')),
               ),
               ButtonSegment<ThemeMode>(
                 value: ThemeMode.dark,
-                label: Text('preferences.theme_dark'.tr()),
+                label: Text(context.tr('preferences.theme_dark')),
               ),
             ],
             selected: <ThemeMode>{themeMode},
@@ -143,7 +143,7 @@ class PreferencesAndDebugSheet extends ConsumerWidget {
             const Divider(),
             const SizedBox(height: AppSpacing.md),
             Text(
-              'debug.section_title'.tr(),
+              context.tr('debug.section_title'),
               style: context.textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.w700,
                 color: context.colorScheme.primary,
@@ -151,18 +151,15 @@ class PreferencesAndDebugSheet extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'debug.section_subtitle'.tr(),
-              style: context.textTheme.bodySmall?.copyWith(
-                color: context.colorScheme.onSurfaceVariant,
-                height: 1.4,
-              ),
+              context.tr('debug.section_subtitle'),
+              style: context.textTheme.bodySmall,
             ),
             const SizedBox(height: AppSpacing.sm),
             SwitchListTile(
               key: const ValueKey<String>('debug_fail_next_load_switch'),
               contentPadding: EdgeInsets.zero,
-              title: Text('debug.fail_next_load'.tr()),
-              subtitle: Text('debug.fail_next_load_hint'.tr()),
+              title: Text(context.tr('debug.fail_next_load')),
+              subtitle: Text(context.tr('debug.fail_next_load_hint')),
               value: debugConfig.failNextLoad,
               onChanged: (value) {
                 debugNotifier.setFailNextLoad(enabled: value);
@@ -171,8 +168,8 @@ class PreferencesAndDebugSheet extends ConsumerWidget {
             SwitchListTile(
               key: const ValueKey<String>('debug_fail_next_single_switch'),
               contentPadding: EdgeInsets.zero,
-              title: Text('debug.fail_next_single_save'.tr()),
-              subtitle: Text('debug.fail_next_single_save_hint'.tr()),
+              title: Text(context.tr('debug.fail_next_single_save')),
+              subtitle: Text(context.tr('debug.fail_next_single_save_hint')),
               value: debugConfig.failNextIndividualSave,
               onChanged: (value) {
                 debugNotifier.setFailNextIndividualSave(enabled: value);
@@ -181,8 +178,8 @@ class PreferencesAndDebugSheet extends ConsumerWidget {
             SwitchListTile(
               key: const ValueKey<String>('debug_fail_next_bulk_switch'),
               contentPadding: EdgeInsets.zero,
-              title: Text('debug.fail_next_bulk_save'.tr()),
-              subtitle: Text('debug.fail_next_bulk_save_hint'.tr()),
+              title: Text(context.tr('debug.fail_next_bulk_save')),
+              subtitle: Text(context.tr('debug.fail_next_bulk_save_hint')),
               value: debugConfig.failNextMarkAllSave,
               onChanged: (value) {
                 debugNotifier.setFailNextMarkAllSave(enabled: value);

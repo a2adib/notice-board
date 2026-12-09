@@ -12,6 +12,11 @@
     "mark_all_read": "Mark all read",
     "new_badge": "New",
     "unread_count_semantics": "{} unread notices",
+    "semantics": {
+      "unread_card_hint": "Unread notice. Tap to expand and mark as read.",
+      "read_card_expand_hint": "Tap to expand notice details.",
+      "read_card_collapse_hint": "Tap to collapse notice details."
+    },
     "filters": {
       "all": "All",
       "unread": "Unread"
@@ -34,6 +39,8 @@
     "error": {
       "load_failed_title": "Couldn't load notices",
       "load_failed_subtitle": "Check your connection and try again.",
+      "cache_failed_subtitle": "We couldn't read saved notice data. Please try again.",
+      "unexpected_failed_subtitle": "Something went wrong while loading notices. Check your connection and try again.",
       "mark_single_failed": "Couldn't mark as read",
       "mark_all_failed": "Couldn't mark all notices as read"
     }

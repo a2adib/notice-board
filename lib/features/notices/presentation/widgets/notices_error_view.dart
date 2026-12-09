@@ -1,15 +1,20 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:notice_board/app/theme/app_spacing.dart';
+import 'package:notice_board/core/errors/failure_localization.dart';
+import 'package:notice_board/core/errors/failures.dart';
 import 'package:notice_board/core/extensions/build_context_extensions.dart';
 
 class NoticesErrorView extends StatelessWidget {
-  const NoticesErrorView({required this.onRetry, super.key});
+  const NoticesErrorView({required this.onRetry, super.key, this.failure});
 
   final VoidCallback onRetry;
+  final Failure? failure;
 
   @override
   Widget build(BuildContext context) {
+    final effectiveFailure = failure ?? const Failure.network();
+
     return Center(
       key: const ValueKey<String>('notices_error_view'),
       child: SingleChildScrollView(
@@ -33,21 +38,17 @@ class NoticesErrorView extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xl),
             Text(
-              'notices.error.load_failed_title'.tr(),
-              style: context.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: context.colorScheme.onSurface,
-              ),
+              context.tr(effectiveFailure.loadErrorTitleKey),
+              style: context.textTheme.titleLarge,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: AppSpacing.sm),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 300),
               child: Text(
-                'notices.error.load_failed_subtitle'.tr(),
+                context.tr(effectiveFailure.loadErrorSubtitleKey),
                 style: context.textTheme.bodyMedium?.copyWith(
                   color: context.colorScheme.onSurfaceVariant,
-                  height: 1.45,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -65,7 +66,7 @@ class NoticesErrorView extends StatelessWidget {
                 shape: const StadiumBorder(),
               ),
               child: Text(
-                'common.retry'.tr(),
+                context.tr('common.retry'),
                 style: context.textTheme.labelLarge?.copyWith(
                   color: context.colorScheme.onPrimary,
                   fontWeight: FontWeight.w700,

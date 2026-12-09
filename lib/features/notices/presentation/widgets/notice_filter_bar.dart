@@ -41,7 +41,7 @@ class NoticeFilterBar extends ConsumerWidget {
                 for (final filter in NoticeFilter.values)
                   _FilterPill(
                     key: ValueKey<String>('filter_chip_${filter.name}'),
-                    label: filter.translationKey.tr(),
+                    label: context.tr(filter.translationKey),
                     isSelected: activeFilter == filter,
                     onTap: () => onFilterSelected(filter),
                   ),
@@ -59,7 +59,7 @@ class NoticeFilterBar extends ConsumerWidget {
           ),
           IconButton(
             key: const ValueKey<String>('quick_theme_toggle'),
-            tooltip: 'preferences.theme_toggle_tooltip'.tr(),
+            tooltip: context.tr('preferences.theme_toggle_tooltip'),
             constraints: const BoxConstraints(
               minWidth: AppSpacing.minTouchTarget,
               minHeight: AppSpacing.minTouchTarget,
@@ -160,7 +160,7 @@ class _QuickLocaleButton extends StatelessWidget {
     final noticeColors = context.noticeColors;
 
     return Tooltip(
-      message: 'preferences.language_toggle_tooltip'.tr(),
+      message: context.tr('preferences.language_toggle_tooltip'),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
@@ -185,8 +185,8 @@ class _QuickLocaleButton extends StatelessWidget {
                 ),
                 child: Text(
                   isBangla
-                      ? 'preferences.english_short'.tr()
-                      : 'preferences.bangla_short'.tr(),
+                      ? context.tr('preferences.english_short')
+                      : context.tr('preferences.bangla_short'),
                   style: context.textTheme.labelMedium?.copyWith(
                     color: context.colorScheme.primary,
                     fontWeight: FontWeight.w700,

@@ -50,21 +50,17 @@ class NoticesEmptyView extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.xl),
                 Text(
-                  titleKey.tr(),
-                  style: context.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: context.colorScheme.onSurface,
-                  ),
+                  context.tr(titleKey),
+                  style: context.textTheme.titleLarge,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 300),
                   child: Text(
-                    subtitleKey.tr(),
+                    context.tr(subtitleKey),
                     style: context.textTheme.bodyMedium?.copyWith(
                       color: context.colorScheme.onSurfaceVariant,
-                      height: 1.45,
                     ),
                     textAlign: TextAlign.center,
                   ),

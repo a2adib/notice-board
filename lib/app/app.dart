@@ -14,7 +14,7 @@ class NoticeBoardApp extends ConsumerWidget {
     final themeMode = ref.watch(appThemeModeProvider);
 
     return MaterialApp.router(
-      onGenerateTitle: (_) => 'app.title'.tr(),
+      onGenerateTitle: (appContext) => appContext.tr('app.title'),
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
