@@ -30,3 +30,22 @@ This file transparently documents the actual user prompts and engineering decisi
    - Scaffolded `lib/app/` (`app.dart`, `router/`, `theme/`, `localization/`), `lib/core/` (`constants/`, `errors/`, `extensions/`, `utils/`, `widgets/`), and `lib/features/notices/` (`data/`, `domain/`, `presentation/`).
    - Configured single-route generated `GoRouter` (`/` -> `NoticesScreen`), sealed Freezed `Failure` hierarchy, one-shot `DebugFailureSimulator` notifier, Material 3 palette baseline (`#0891B2`, `#E6F6FA`, `#0F2530`, `#E5484D`), and bilingual (`en`/`bn`) `EasyLocalization` + `material_ui` `GlobalMaterialLocalizations.delegates`.
    - Added unit tests for `DebugFailureSimulator` and bilingual widget smoke tests for `NoticeBoardApp`.
+
+---
+
+## Phase 2: Models, Mock API, Repository & Persistence
+
+### Prompt 3
+> `start Phase 2`
+
+### What Was Implemented
+1. **Bilingual Seed Dataset (`assets/data/notices.json`):**
+   - Preserved the exact 5 starter notices (`n_001`–`n_005`) from `Assessment Brief.pdf` (IDs, categories, English/Bangla titles and bodies, published times, and initial read flags) and authored 7 additional realistic Bangladeshi school/EdTech notices (`n_006`–`n_012`) across `classes`, `exams`, and `general` (`6` unread and `6` read initially).
+2. **Pure Domain Layer (`lib/features/notices/domain/`):**
+   - Created immutable Freezed entities (`Notice`, `NoticesFeed`), enums (`NoticeCategory`, `NoticeFilter`), sealed `Result<T>` (`Success` / `FailureResult`), `NoticeRepository` interface, single-responsibility use cases (`GetNoticesUseCase`, `MarkNoticeReadUseCase`, `MarkAllNoticesReadUseCase`), and generated domain providers (`notice_domain_providers.dart`) with zero `data/` or Flutter UI imports.
+3. **Data Layer, Dio Mock Adapter & Local Persistence (`lib/features/notices/data/`):**
+   - Built Freezed + `json_serializable` wire models (`NoticeModel`, `NoticesResponseModel`, `MarkReadResponseModel`, `MarkAllReadResponseModel`).
+   - Implemented `MockNoticesHttpClientAdapter` (`HttpClientAdapter`) supporting `GET /notices`, `GET /notices?filter=unread`, `POST /notices/{id}/read`, and `POST /notices/read-all`, with configurable delays (`5s` initial load, `500ms` normal requests), in-memory read-state retention, startup synchronization with `SharedPreferences`, and one-shot failure simulation that never mutates state on error.
+   - Implemented `NoticeLocalDataSourceImpl` (`SharedPreferences`) and `NoticeRepositoryImpl`, ensuring local persistence writes occur **only after** successful remote operations and survive cold restarts (for both individual reads and mark-all-read).
+   - Wired DI cleanly at the composition root (`lib/app/di/app_providers.dart` and `lib/main.dart`).
+   - Added 9 comprehensive Phase 2 unit tests in `test/features/notices/data/notice_repository_and_mock_api_test.dart`.

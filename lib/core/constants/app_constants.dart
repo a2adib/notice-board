@@ -7,6 +7,8 @@ abstract final class AppConstants {
 
   static const String persistedReadStatesKey =
       'persisted_notice_read_states_v1';
+  static const String persistedAllMarkedReadKey =
+      'persisted_all_marked_read_v1';
   static const String persistedThemeModeKey = 'persisted_theme_mode_v1';
 
   static const String mockBaseUrl = 'https://mock.10minuteschool.local';
