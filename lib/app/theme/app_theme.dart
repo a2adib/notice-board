@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:notice_board/app/theme/app_colors.dart';
 import 'package:notice_board/app/theme/app_spacing.dart';
+import 'package:notice_board/app/theme/notice_theme_colors.dart';
 
 abstract final class AppTheme {
   static ThemeData get light {
@@ -20,9 +21,11 @@ abstract final class AppTheme {
       useMaterial3: true,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.lightBackground,
+      extensions: const <ThemeExtension<dynamic>>[NoticeThemeColors.light],
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.lightSurface,
         foregroundColor: AppColors.primaryText,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 1,
         centerTitle: false,
@@ -38,6 +41,14 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.primaryText,
+        contentTextStyle: const TextStyle(
+          color: Colors.white,
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+          height: 1.4,
+        ),
+        actionTextColor: AppColors.darkPrimary,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
         ),
@@ -64,9 +75,11 @@ abstract final class AppTheme {
       brightness: Brightness.dark,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.darkBackground,
+      extensions: const <ThemeExtension<dynamic>>[NoticeThemeColors.dark],
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.darkSurface,
         foregroundColor: AppColors.darkPrimaryText,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 1,
         centerTitle: false,
@@ -82,6 +95,14 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
+        backgroundColor: const Color(0xFF193240),
+        contentTextStyle: const TextStyle(
+          color: AppColors.darkPrimaryText,
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+          height: 1.4,
+        ),
+        actionTextColor: AppColors.darkPrimary,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
         ),

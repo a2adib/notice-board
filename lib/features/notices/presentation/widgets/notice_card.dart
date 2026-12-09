@@ -1,0 +1,221 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:notice_board/app/theme/app_spacing.dart';
+import 'package:notice_board/core/extensions/build_context_extensions.dart';
+import 'package:notice_board/core/utils/notice_time_formatter.dart';
+import 'package:notice_board/features/notices/domain/entities/notice.dart';
+import 'package:notice_board/features/notices/presentation/widgets/notice_category_icon.dart';
+
+class NoticeCard extends StatelessWidget {
+  const NoticeCard({
+    required this.notice,
+    required this.isExpanded,
+    required this.onTap,
+    super.key,
+  });
+
+  final Notice notice;
+  final bool isExpanded;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final languageCode = context.locale.languageCode;
+    final noticeColors = context.noticeColors;
+    final isUnread = !notice.isRead;
+
+    final title = notice.localizedTitle(languageCode);
+    final body = notice.localizedBody(languageCode);
+    final categoryLabel = notice.category.translationKey.tr();
+    final formattedTime = NoticeTimeFormatter.formatPublishedTime(
+      notice.publishedAt,
+      languageCode: languageCode,
+      amLabel: 'notices.time.am'.tr(),
+      pmLabel: 'notices.time.pm'.tr(),
+    );
+
+    final borderRadius = BorderRadius.circular(AppSpacing.radiusLg);
+
+    return Semantics(
+      container: true,
+      button: true,
+      expanded: isExpanded,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+        decoration: BoxDecoration(
+          color: isUnread
+              ? noticeColors.unreadCardBackground
+              : noticeColors.readCardBackground,
+          borderRadius: borderRadius,
+          border: Border.all(
+            color: isUnread
+                ? noticeColors.unreadCardBorder
+                : noticeColors.readCardBorder,
+            width: isUnread ? 1.2 : 1,
+          ),
+        ),
+        child: ClipRRect(
+          borderRadius: borderRadius,
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              key: ValueKey<String>('notice_card_tap_${notice.id}'),
+              onTap: onTap,
+              child: Stack(
+                children: <Widget>[
+                  Positioned(
+                    left: 0,
+                    top: 0,
+                    bottom: 0,
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 220),
+                      curve: Curves.easeOutCubic,
+                      width: isUnread ? 4 : 0,
+                      color: noticeColors.unreadAccentBar,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(AppSpacing.lg),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            NoticeCategoryIcon(
+                              category: notice.category,
+                              isRead: notice.isRead,
+                            ),
+                            const SizedBox(width: AppSpacing.md),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  Text(
+                                    title,
+                                    style: context.textTheme.titleMedium
+                                        ?.copyWith(
+                                          color: isUnread
+                                              ? noticeColors.unreadTitleText
+                                              : noticeColors.readTitleText,
+                                          fontWeight: isUnread
+                                              ? FontWeight.w700
+                                              : FontWeight.w500,
+                                          height: 1.35,
+                                        ),
+                                  ),
+                                  const SizedBox(height: AppSpacing.xs),
+                                  Text(
+                                    '$formattedTime · $categoryLabel',
+                                    style: context.textTheme.bodySmall
+                                        ?.copyWith(
+                                          color: noticeColors.metadataText,
+                                          height: 1.35,
+                                        ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacing.sm),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                if (isUnread) ...<Widget>[
+                                  _NewNoticeBadge(
+                                    key: ValueKey<String>(
+                                      'new_badge_${notice.id}',
+                                    ),
+                                  ),
+                                  const SizedBox(width: AppSpacing.xs),
+                                ],
+                                AnimatedRotation(
+                                  turns: isExpanded ? 0.5 : 0.0,
+                                  duration: const Duration(milliseconds: 220),
+                                  curve: Curves.easeOutCubic,
+                                  child: Icon(
+                                    Icons.keyboard_arrow_down_rounded,
+                                    size: 22,
+                                    color: noticeColors.metadataText,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        AnimatedSize(
+                          duration: const Duration(milliseconds: 240),
+                          curve: Curves.easeOutCubic,
+                          alignment: Alignment.topCenter,
+                          child: isExpanded
+                              ? Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: AppSpacing.md,
+                                  ),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Divider(
+                                        height: 1,
+                                        color: noticeColors.readCardBorder,
+                                      ),
+                                      const SizedBox(height: AppSpacing.md),
+                                      Text(
+                                        body,
+                                        key: ValueKey<String>(
+                                          'notice_body_${notice.id}',
+                                        ),
+                                        style: context.textTheme.bodyMedium
+                                            ?.copyWith(
+                                              color: noticeColors.bodyText,
+                                              height: 1.55,
+                                            ),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              : const SizedBox(width: double.infinity),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NewNoticeBadge extends StatelessWidget {
+  const _NewNoticeBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final noticeColors = context.noticeColors;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xxs + 1,
+      ),
+      decoration: BoxDecoration(
+        color: noticeColors.newBadgeBackground,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+      ),
+      child: Text(
+        'notices.new_badge'.tr(),
+        style: context.textTheme.labelSmall?.copyWith(
+          color: noticeColors.newBadgeForeground,
+          fontWeight: FontWeight.w700,
+          height: 1.2,
+        ),
+      ),
+    );
+  }
+}

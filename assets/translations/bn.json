@@ -2,9 +2,65 @@
   "app": {
     "title": "শিক্ষার্থী নোটিশ বোর্ড"
   },
+  "common": {
+    "retry": "আবার চেষ্টা করুন",
+    "retry_upper": "পুনরায় চেষ্টা",
+    "close": "বন্ধ করুন"
+  },
   "notices": {
     "title": "নোটিশসমূহ",
     "mark_all_read": "সব পঠিত করুন",
-    "shell_ready": "নোটিশ বোর্ডের ভিত্তি প্রস্তুত।"
+    "new_badge": "নতুন",
+    "unread_count_semantics": "{}টি অপঠিত নোটিশ",
+    "filters": {
+      "all": "সব",
+      "unread": "অপঠিত"
+    },
+    "categories": {
+      "classes": "ক্লাস",
+      "exams": "পরীক্ষা",
+      "general": "সাধারণ"
+    },
+    "time": {
+      "am": "পূর্বাহ্ণ",
+      "pm": "অপরাহ্ণ"
+    },
+    "empty": {
+      "no_notices_title": "এখনও কোনো নোটিশ নেই",
+      "no_notices_subtitle": "আপনার স্কুলের নতুন নোটিশগুলো এখানে দেখা যাবে।",
+      "all_caught_up_title": "সব নোটিশ পড়া হয়ে গেছে!",
+      "all_caught_up_subtitle": "আপনার স্কুলের সব নোটিশ আপনি পড়ে ফেলেছেন।"
+    },
+    "error": {
+      "load_failed_title": "নোটিশ লোড করা যায়নি",
+      "load_failed_subtitle": "আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+      "mark_single_failed": "পঠিত হিসেবে সংরক্ষণ করা যায়নি",
+      "mark_all_failed": "সব নোটিশ পঠিত হিসেবে সংরক্ষণ করা যায়নি"
+    }
+  },
+  "preferences": {
+    "tooltip": "ডিসপ্লে ও ডেভেলপার অপশন",
+    "title": "ডিসপ্লে সেটিংস",
+    "language_label": "ভাষা",
+    "english": "English",
+    "bangla": "বাংলা",
+    "english_short": "EN",
+    "bangla_short": "বাং",
+    "theme_label": "থিম",
+    "theme_toggle_tooltip": "থিম পরিবর্তন করুন",
+    "language_toggle_tooltip": "ভাষা পরিবর্তন করুন",
+    "theme_system": "সিস্টেম",
+    "theme_light": "লাইট",
+    "theme_dark": "ডার্ক"
+  },
+  "debug": {
+    "section_title": "ডেভেলপার ত্রুটি সিমুলেশন (একবার)",
+    "section_subtitle": "পরবর্তী অনুরোধটি একবার ব্যর্থ হবে এবং স্বয়ংক্রিয়ভাবে রিসেট হবে।",
+    "fail_next_load": "পরবর্তী লোড ব্যর্থ করুন",
+    "fail_next_load_hint": "ত্রুটি স্ক্রিন দেখতে নিচে টেনে রিফ্রেশ করুন",
+    "fail_next_single_save": "পরবর্তী একক সংরক্ষণ ব্যর্থ করুন",
+    "fail_next_single_save_hint": "অপটিমিস্টিক রোলব্যাক দেখতে একটি অপঠিত নোটিশে ট্যাপ করুন",
+    "fail_next_bulk_save": "পরবর্তী সব-পঠিত সংরক্ষণ ব্যর্থ করুন",
+    "fail_next_bulk_save_hint": "বাল্ক রোলব্যাক দেখতে 'সব পঠিত করুন' ট্যাপ করুন"
   }
 }

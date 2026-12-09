@@ -17,49 +17,65 @@ void main() {
     sharedPreferences = await SharedPreferences.getInstance();
   });
 
-  testWidgets('boots single-screen app shell in English locale', (
+  testWidgets('boots full single-screen notice board in English locale', (
     tester,
   ) async {
-    await tester.pumpWidget(
-      EasyLocalization(
-        supportedLocales: AppLocales.supportedLocales,
-        path: AppLocales.translationsPath,
-        fallbackLocale: AppLocales.fallbackLocale,
-        startLocale: AppLocales.english,
-        useOnlyLangCode: true,
-        child: ProviderScope(
-          overrides: buildAppProviderOverrides(
-            sharedPreferences: sharedPreferences,
-            mockApiConfig: MockApiConfig.instant,
+    await tester.runAsync(() async {
+      await tester.pumpWidget(
+        EasyLocalization(
+          supportedLocales: AppLocales.supportedLocales,
+          path: AppLocales.translationsPath,
+          fallbackLocale: AppLocales.fallbackLocale,
+          startLocale: AppLocales.english,
+          useOnlyLangCode: true,
+          child: ProviderScope(
+            overrides: buildAppProviderOverrides(
+              sharedPreferences: sharedPreferences,
+              mockApiConfig: MockApiConfig.instant,
+            ),
+            child: const NoticeBoardApp(),
           ),
-          child: const NoticeBoardApp(),
         ),
-      ),
-    );
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    });
     await tester.pumpAndSettle();
 
     expect(find.text('Notices'), findsOneWidget);
+    expect(find.text('Mark all read'), findsOneWidget);
+    expect(find.text('Class rescheduled'), findsOneWidget);
   });
 
-  testWidgets('boots single-screen app shell in Bangla locale', (tester) async {
-    await tester.pumpWidget(
-      EasyLocalization(
-        supportedLocales: AppLocales.supportedLocales,
-        path: AppLocales.translationsPath,
-        fallbackLocale: AppLocales.fallbackLocale,
-        startLocale: AppLocales.bangla,
-        useOnlyLangCode: true,
-        child: ProviderScope(
-          overrides: buildAppProviderOverrides(
-            sharedPreferences: sharedPreferences,
-            mockApiConfig: MockApiConfig.instant,
+  testWidgets('boots full single-screen notice board in Bangla locale', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(
+        EasyLocalization(
+          supportedLocales: AppLocales.supportedLocales,
+          path: AppLocales.translationsPath,
+          fallbackLocale: AppLocales.fallbackLocale,
+          startLocale: AppLocales.bangla,
+          useOnlyLangCode: true,
+          child: ProviderScope(
+            overrides: buildAppProviderOverrides(
+              sharedPreferences: sharedPreferences,
+              mockApiConfig: MockApiConfig.instant,
+            ),
+            child: const NoticeBoardApp(),
           ),
-          child: const NoticeBoardApp(),
         ),
-      ),
-    );
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    });
     await tester.pumpAndSettle();
 
     expect(find.text('নোটিশসমূহ'), findsOneWidget);
+    expect(find.text('সব পঠিত করুন'), findsOneWidget);
+    expect(find.text('ক্লাসের সময় পরিবর্তন'), findsOneWidget);
   });
 }

@@ -67,3 +67,24 @@ This file transparently documents the actual user prompts and engineering decisi
    - Added `@riverpod` selectors (`unreadNoticesCountProvider`, `activeNoticeFilterProvider`, `canMarkAllReadProvider`, `visibleNoticesProvider`) using `.select(...)` to avoid unnecessary widget rebuilds and keep a newly expanded card readable in place while inside the `Unread` filter until collapsed or switched.
 4. **Controller & Selector Unit Tests:**
    - Added 8 `Completer`-driven unit tests in `test/features/notices/presentation/providers/notices_controller_test.dart` verifying mid-flight optimistic states, rollbacks, retries, concurrency deduplication, filter edge cases, empty states, and error recovery.
+
+---
+
+## Phase 4: UI Implementation & Interactions
+
+### Prompt 5
+> `Start Phase 4`
+
+### What Was Implemented
+1. **Focused Single-Responsibility Presentation Widgets (`lib/features/notices/presentation/widgets/`):**
+   - `UnreadCountBadge`: Animated AppBar count badge with localized English/Bangla numerals and screen-reader semantics.
+   - `NoticeFilterBar`: Accessible `48dp` `All` / `Unread` filter pills plus quick 1-tap `EN/বাং` language and Light/Dark theme toggles.
+   - `NoticeCategoryIcon` & `NoticeCard`: Visual unread vs. subdued read hierarchy (4dp primary accent bar, bold vs. subdued typography, `"New"` pill badge, category icons matching the wireframes, localized 12-hour timestamps, animated chevron, and smooth `AnimatedSize` in-place card expansion).
+   - `NoticeSkeletonList`: Theme-aware pulsing skeleton placeholders visible across the 5-second initial loading demonstration.
+   - `NoticesEmptyView` & `NoticesErrorView`: Pull-to-refresh-capable empty views (`"No notices yet"` and `"You're all caught up!"`) and user-friendly connection error view (`"Couldn't load notices"` + `"Retry"` button).
+   - `PreferencesAndDebugSheet`: Display preferences modal with `kDebugMode`-gated one-shot failure simulation toggles (`Fail next load`, `Fail next individual save`, `Fail next mark-all-read save`).
+2. **Theme Tokens & Main `NoticesScreen`:**
+   - Added semantic `NoticeThemeColors` (`ThemeExtension`) and persisted `AppThemeMode` provider so widgets use zero hardcoded colors.
+   - Wired `NoticesScreen` with `RefreshIndicator`, `ResponsiveCenter`, and `ref.listen` rollback snackbars (`"Couldn't mark as read"` / `"Couldn't mark all notices as read"` + `RETRY` action).
+3. **Widget Interaction Tests:**
+   - Added 5 end-to-end widget tests in `test/features/notices/presentation/screens/notices_screen_test.dart` covering the 5-second skeleton loading state, in-place expansion & single-accordion collapse, `Unread` filter + `Mark all read` caught-up flow, rollback snackbar `RETRY`, and Error/Empty states.
