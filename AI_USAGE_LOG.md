@@ -49,3 +49,21 @@ This file transparently documents the actual user prompts and engineering decisi
    - Implemented `NoticeLocalDataSourceImpl` (`SharedPreferences`) and `NoticeRepositoryImpl`, ensuring local persistence writes occur **only after** successful remote operations and survive cold restarts (for both individual reads and mark-all-read).
    - Wired DI cleanly at the composition root (`lib/app/di/app_providers.dart` and `lib/main.dart`).
    - Added 9 comprehensive Phase 2 unit tests in `test/features/notices/data/notice_repository_and_mock_api_test.dart`.
+
+---
+
+## Phase 3: Riverpod State Management & Business Logic
+
+### Prompt 4
+> `Start the phase 3`
+
+### What Was Implemented
+1. **Immutable Presentation State & Rollback Events:**
+   - Created Freezed `NoticesState` (`NoticesStatus`, canonical `notices`, `activeFilter`, `expandedNoticeId`, `pendingReadIds`, `isMarkingAllRead`, `isRefreshing`, `loadFailure`, `feedback`) and sealed Freezed `NoticeActionFeedback` (`markSingleReadFailed`, `markAllReadFailed` with monotonic `eventId` for deterministic snackbar delivery).
+2. **`NoticesController` (`@Riverpod(keepAlive: true)`) & Concurrency Safeguards:**
+   - Implemented initial loading, `retryLoad()`, deduplicated `refresh()` (reconciling any in-flight optimistic states), `selectFilter()` (`All` / `Unread`), single-accordion `onNoticeTapped()`, `retryMarkNoticeAsRead()`, `markAllAsRead()`, and `clearFeedback()`.
+   - Optimistic individual and bulk updates capture exact prior states, update UI counts/read flags synchronously, guard against duplicate taps via `pendingReadIds` / `isMarkingAllRead`, protect against stale single-save rollbacks after bulk-save success via `_lastSucceededBulkEpoch`, and roll back affected items on failure.
+3. **Fine-Grained Derived Selectors (`notices_selectors.dart`):**
+   - Added `@riverpod` selectors (`unreadNoticesCountProvider`, `activeNoticeFilterProvider`, `canMarkAllReadProvider`, `visibleNoticesProvider`) using `.select(...)` to avoid unnecessary widget rebuilds and keep a newly expanded card readable in place while inside the `Unread` filter until collapsed or switched.
+4. **Controller & Selector Unit Tests:**
+   - Added 8 `Completer`-driven unit tests in `test/features/notices/presentation/providers/notices_controller_test.dart` verifying mid-flight optimistic states, rollbacks, retries, concurrency deduplication, filter edge cases, empty states, and error recovery.
