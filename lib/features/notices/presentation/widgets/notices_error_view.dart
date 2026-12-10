@@ -13,6 +13,7 @@ class NoticesErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final noticeColors = context.noticeColors;
     final effectiveFailure = failure ?? const Failure.network();
 
     return Center(
@@ -23,17 +24,33 @@ class NoticesErrorView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              width: 84,
-              height: 84,
+              width: 96,
+              height: 96,
               decoration: BoxDecoration(
-                color: context.noticeColors.errorIllustrationBackground,
+                color: noticeColors.errorIllustrationHalo,
                 shape: BoxShape.circle,
+                border: Border.all(
+                  color: context.colorScheme.error.withValues(alpha: 0.12),
+                ),
               ),
               alignment: Alignment.center,
-              child: Icon(
-                Icons.warning_amber_rounded,
-                size: 38,
-                color: context.colorScheme.error,
+              child: Container(
+                width: 68,
+                height: 68,
+                decoration: BoxDecoration(
+                  color: noticeColors.errorIllustrationBackground,
+                  shape: BoxShape.circle,
+                  boxShadow: noticeColors.cardShadows(
+                    isUnread: false,
+                    isExpanded: false,
+                  ),
+                ),
+                alignment: Alignment.center,
+                child: Icon(
+                  Icons.warning_amber_rounded,
+                  size: 32,
+                  color: context.colorScheme.error,
+                ),
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
@@ -54,22 +71,28 @@ class NoticesErrorView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
-            FilledButton(
-              key: const ValueKey<String>('error_retry_button'),
-              onPressed: onRetry,
-              style: FilledButton.styleFrom(
-                minimumSize: const Size(140, AppSpacing.minTouchTarget),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.xl,
-                  vertical: AppSpacing.md,
-                ),
-                shape: const StadiumBorder(),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+                boxShadow: noticeColors.pillShadows(isSelected: true),
               ),
-              child: Text(
-                context.tr('common.retry'),
-                style: context.textTheme.labelLarge?.copyWith(
-                  color: context.colorScheme.onPrimary,
-                  fontWeight: FontWeight.w700,
+              child: FilledButton(
+                key: const ValueKey<String>('error_retry_button'),
+                onPressed: onRetry,
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(148, AppSpacing.minTouchTarget),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.xl,
+                    vertical: AppSpacing.md,
+                  ),
+                  shape: const StadiumBorder(),
+                ),
+                child: Text(
+                  context.tr('common.retry'),
+                  style: context.textTheme.labelLarge?.copyWith(
+                    color: context.colorScheme.onPrimary,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),

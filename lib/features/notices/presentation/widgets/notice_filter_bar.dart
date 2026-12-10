@@ -28,7 +28,7 @@ class NoticeFilterBar extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.lg,
         AppSpacing.md,
-        AppSpacing.md,
+        AppSpacing.lg,
         AppSpacing.sm,
       ),
       child: Row(
@@ -57,23 +57,14 @@ class NoticeFilterBar extends ConsumerWidget {
               unawaited(context.setLocale(nextLocale));
             },
           ),
-          IconButton(
-            key: const ValueKey<String>('quick_theme_toggle'),
-            tooltip: context.tr('preferences.theme_toggle_tooltip'),
-            constraints: const BoxConstraints(
-              minWidth: AppSpacing.minTouchTarget,
-              minHeight: AppSpacing.minTouchTarget,
-            ),
+          const SizedBox(width: AppSpacing.sm),
+          _QuickThemeButton(
+            isDark: isDark,
             onPressed: () {
               ref
                   .read(appThemeModeProvider.notifier)
                   .toggleLightDark(currentBrightness: context.theme.brightness);
             },
-            icon: Icon(
-              isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
-              size: 20,
-              color: context.colorScheme.onSurfaceVariant,
-            ),
           ),
         ],
       ),
@@ -101,43 +92,58 @@ class _FilterPill extends StatelessWidget {
     return Semantics(
       button: true,
       selected: isSelected,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minWidth: 64,
-              minHeight: AppSpacing.minTouchTarget,
-            ),
-            child: Center(
-              widthFactor: 1,
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                curve: Curves.easeOutCubic,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.lg,
-                  vertical: AppSpacing.sm,
-                ),
-                decoration: BoxDecoration(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minWidth: 64,
+            minHeight: AppSpacing.minTouchTarget,
+          ),
+          child: Center(
+            widthFactor: 1,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              curve: Curves.easeOutCubic,
+              height: AppSpacing.controlHeight,
+              decoration: BoxDecoration(
+                color: isSelected
+                    ? colorScheme.primary
+                    : noticeColors.filterInactiveBackground,
+                borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+                border: Border.all(
                   color: isSelected
                       ? colorScheme.primary
-                      : noticeColors.filterInactiveBackground,
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-                  border: Border.all(
-                    color: isSelected
-                        ? colorScheme.primary
-                        : noticeColors.filterInactiveBorder,
-                  ),
+                      : noticeColors.filterInactiveBorder,
                 ),
-                child: Text(
-                  label,
-                  style: context.textTheme.labelLarge?.copyWith(
-                    color: isSelected
-                        ? colorScheme.onPrimary
-                        : colorScheme.onSurfaceVariant,
-                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                boxShadow: noticeColors.pillShadows(isSelected: isSelected),
+              ),
+              child: Material(
+                color: Colors.transparent,
+                shape: const StadiumBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  customBorder: const StadiumBorder(),
+                  excludeFromSemantics: true,
+                  onTap: onTap,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                    ),
+                    child: Center(
+                      widthFactor: 1,
+                      child: Text(
+                        label,
+                        style: context.textTheme.labelLarge?.copyWith(
+                          color: isSelected
+                              ? colorScheme.onPrimary
+                              : colorScheme.onSurfaceVariant,
+                          fontWeight: isSelected
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -161,35 +167,119 @@ class _QuickLocaleButton extends StatelessWidget {
 
     return Tooltip(
       message: context.tr('preferences.language_toggle_tooltip'),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          key: const ValueKey<String>('quick_locale_toggle'),
-          onTap: onPressed,
-          borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minWidth: AppSpacing.minTouchTarget,
-              minHeight: AppSpacing.minTouchTarget,
+      child: GestureDetector(
+        key: const ValueKey<String>('quick_locale_toggle'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onPressed,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minWidth: AppSpacing.minTouchTarget,
+            minHeight: AppSpacing.minTouchTarget,
+          ),
+          child: Center(
+            widthFactor: 1,
+            child: Container(
+              height: AppSpacing.controlHeight,
+              decoration: BoxDecoration(
+                color: noticeColors.filterInactiveBackground,
+                borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+                border: Border.all(color: noticeColors.filterInactiveBorder),
+                boxShadow: noticeColors.pillShadows(isSelected: false),
+              ),
+              child: Material(
+                color: Colors.transparent,
+                shape: const StadiumBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  customBorder: const StadiumBorder(),
+                  excludeFromSemantics: true,
+                  onTap: onPressed,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                    ),
+                    child: Center(
+                      widthFactor: 1,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Icon(
+                            Icons.translate_rounded,
+                            size: 14,
+                            color: context.colorScheme.primary,
+                          ),
+                          const SizedBox(width: AppSpacing.xs),
+                          Text(
+                            isBangla
+                                ? context.tr('preferences.english_short')
+                                : context.tr('preferences.bangla_short'),
+                            style: context.textTheme.labelMedium?.copyWith(
+                              color: context.colorScheme.primary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ),
-            child: Center(
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.md,
-                  vertical: AppSpacing.xs + 2,
-                ),
-                decoration: BoxDecoration(
-                  color: noticeColors.filterInactiveBackground,
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-                  border: Border.all(color: noticeColors.filterInactiveBorder),
-                ),
-                child: Text(
-                  isBangla
-                      ? context.tr('preferences.english_short')
-                      : context.tr('preferences.bangla_short'),
-                  style: context.textTheme.labelMedium?.copyWith(
-                    color: context.colorScheme.primary,
-                    fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _QuickThemeButton extends StatelessWidget {
+  const _QuickThemeButton({required this.isDark, required this.onPressed});
+
+  final bool isDark;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final noticeColors = context.noticeColors;
+
+    return Tooltip(
+      message: context.tr('preferences.theme_toggle_tooltip'),
+      child: GestureDetector(
+        key: const ValueKey<String>('quick_theme_toggle'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onPressed,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minWidth: AppSpacing.controlHeight,
+            minHeight: AppSpacing.minTouchTarget,
+          ),
+          child: Center(
+            widthFactor: 1,
+            child: Container(
+              width: AppSpacing.controlHeight,
+              height: AppSpacing.controlHeight,
+              decoration: BoxDecoration(
+                color: noticeColors.filterInactiveBackground,
+                shape: BoxShape.circle,
+                border: Border.all(color: noticeColors.filterInactiveBorder),
+                boxShadow: noticeColors.pillShadows(isSelected: false),
+              ),
+              child: Material(
+                color: Colors.transparent,
+                shape: const CircleBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  excludeFromSemantics: true,
+                  onTap: onPressed,
+                  child: Center(
+                    child: Icon(
+                      isDark
+                          ? Icons.light_mode_rounded
+                          : Icons.dark_mode_outlined,
+                      size: 18,
+                      color: context.colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
               ),

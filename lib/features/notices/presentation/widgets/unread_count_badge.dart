@@ -34,20 +34,33 @@ class UnreadCountBadge extends StatelessWidget {
                 args: <String>[formattedCount],
               ),
               child: Container(
-                constraints: const BoxConstraints(minWidth: 24, minHeight: 22),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.sm,
-                  vertical: AppSpacing.xxs,
-                ),
+                constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
+                height: 24,
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
                 decoration: BoxDecoration(
                   color: context.colorScheme.primary,
                   borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+                  boxShadow: <BoxShadow>[
+                    BoxShadow(
+                      color: context.noticeColors.activePillShadow,
+                      blurRadius: 6,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
                 ),
                 alignment: Alignment.center,
                 child: Text(
                   formattedCount,
+                  textAlign: TextAlign.center,
+                  strutStyle: const StrutStyle(
+                    fontSize: 12,
+                    height: 1,
+                    forceStrutHeight: true,
+                  ),
                   style: context.textTheme.labelSmall?.copyWith(
                     color: context.colorScheme.onPrimary,
+                    fontSize: 12,
+                    height: 1,
                   ),
                 ),
               ),

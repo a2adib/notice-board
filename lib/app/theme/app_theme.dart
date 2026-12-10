@@ -33,10 +33,22 @@ abstract final class AppTheme {
         backgroundColor: AppColors.lightSurface,
         foregroundColor: AppColors.primaryText,
         surfaceTintColor: Colors.transparent,
+        shadowColor: const Color(0x140F2530),
         elevation: 0,
-        scrolledUnderElevation: 1,
+        scrolledUnderElevation: 2,
         centerTitle: false,
         titleTextStyle: textTheme.headlineSmall,
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: AppColors.lightSurface,
+        surfaceTintColor: Colors.transparent,
+        modalBackgroundColor: AppColors.lightSurface,
+        elevation: 8,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppSpacing.radiusXl),
+          ),
+        ),
       ),
       cardTheme: CardThemeData(
         color: AppColors.lightSurface,
@@ -54,14 +66,21 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
+        elevation: 6,
         backgroundColor: AppColors.primaryText,
+        insetPadding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          AppSpacing.sm,
+          AppSpacing.lg,
+          AppSpacing.lg,
+        ),
         contentTextStyle: textTheme.bodyMedium?.copyWith(
           color: Colors.white,
           fontWeight: FontWeight.w500,
         ),
         actionTextColor: AppColors.darkPrimary,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
         ),
       ),
     );
@@ -97,10 +116,22 @@ abstract final class AppTheme {
         backgroundColor: AppColors.darkSurface,
         foregroundColor: AppColors.darkPrimaryText,
         surfaceTintColor: Colors.transparent,
+        shadowColor: const Color(0x66000000),
         elevation: 0,
-        scrolledUnderElevation: 1,
+        scrolledUnderElevation: 3,
         centerTitle: false,
         titleTextStyle: textTheme.headlineSmall,
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: AppColors.darkSurface,
+        surfaceTintColor: Colors.transparent,
+        modalBackgroundColor: AppColors.darkSurface,
+        elevation: 10,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppSpacing.radiusXl),
+          ),
+        ),
       ),
       cardTheme: CardThemeData(
         color: AppColors.darkSurface,
@@ -118,14 +149,22 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
+        elevation: 8,
         backgroundColor: AppColors.darkSnackBarSurface,
+        insetPadding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          AppSpacing.sm,
+          AppSpacing.lg,
+          AppSpacing.lg,
+        ),
         contentTextStyle: textTheme.bodyMedium?.copyWith(
           color: AppColors.darkPrimaryText,
           fontWeight: FontWeight.w500,
         ),
         actionTextColor: AppColors.darkPrimary,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+          side: const BorderSide(color: AppColors.darkOutline),
         ),
       ),
     );

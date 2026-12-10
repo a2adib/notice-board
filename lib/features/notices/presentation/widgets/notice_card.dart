@@ -40,7 +40,19 @@ class NoticeCard extends StatelessWidget {
         ? context.tr('notices.semantics.read_card_collapse_hint')
         : context.tr('notices.semantics.read_card_expand_hint');
 
-    final borderRadius = BorderRadius.circular(AppSpacing.radiusLg);
+    const outerRadiusValue = AppSpacing.radiusLg;
+    const borderWidth = 1.0;
+    final outerBorderRadius = BorderRadius.circular(outerRadiusValue);
+    // Concentric inner radius ensures ripple and children never bleed into the border.
+    final innerBorderRadius = BorderRadius.circular(
+      outerRadiusValue - borderWidth,
+    );
+
+    final borderColor = isExpanded
+        ? noticeColors.expandedCardBorder
+        : isUnread
+        ? noticeColors.unreadCardBorder
+        : noticeColors.readCardBorder;
 
     return Semantics(
       container: true,
@@ -54,77 +66,85 @@ class NoticeCard extends StatelessWidget {
           color: isUnread
               ? noticeColors.unreadCardBackground
               : noticeColors.readCardBackground,
-          borderRadius: borderRadius,
-          border: Border.all(
-            color: isUnread
-                ? noticeColors.unreadCardBorder
-                : noticeColors.readCardBorder,
-            width: isUnread ? 1.2 : 1,
+          borderRadius: outerBorderRadius,
+          border: Border.all(color: borderColor, width: borderWidth),
+          boxShadow: noticeColors.cardShadows(
+            isUnread: isUnread,
+            isExpanded: isExpanded,
           ),
         ),
-        child: ClipRRect(
-          borderRadius: borderRadius,
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              key: ValueKey<String>('notice_card_tap_${notice.id}'),
-              onTap: onTap,
-              child: Stack(
-                children: <Widget>[
-                  Positioned(
-                    left: 0,
-                    top: 0,
-                    bottom: 0,
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 220),
-                      curve: Curves.easeOutCubic,
-                      width: isUnread ? 4 : 0,
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: innerBorderRadius,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            key: ValueKey<String>('notice_card_tap_${notice.id}'),
+            borderRadius: innerBorderRadius,
+            onTap: onTap,
+            child: Stack(
+              children: <Widget>[
+                // Inset vertical capsule sits purely on the straight left edge
+                // (starting after the 16px corner arc) so it never clips into corners.
+                Positioned(
+                  left: 0,
+                  top: AppSpacing.lg + 2,
+                  bottom: AppSpacing.lg + 2,
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOutCubic,
+                    width: isUnread ? 3.5 : 0,
+                    decoration: BoxDecoration(
                       color: noticeColors.unreadAccentBar,
+                      borderRadius: const BorderRadius.horizontal(
+                        right: Radius.circular(AppSpacing.radiusXs),
+                      ),
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(AppSpacing.lg),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            NoticeCategoryIcon(
-                              category: notice.category,
-                              isRead: notice.isRead,
-                            ),
-                            const SizedBox(width: AppSpacing.md),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: <Widget>[
-                                  Text(
-                                    title,
-                                    style: context.textTheme.titleMedium
-                                        ?.copyWith(
-                                          color: isUnread
-                                              ? noticeColors.unreadTitleText
-                                              : noticeColors.readTitleText,
-                                          fontWeight: isUnread
-                                              ? FontWeight.w700
-                                              : FontWeight.w500,
-                                        ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          NoticeCategoryIcon(
+                            category: notice.category,
+                            isRead: notice.isRead,
+                          ),
+                          const SizedBox(width: AppSpacing.md),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Text(
+                                  title,
+                                  style: context.textTheme.titleMedium
+                                      ?.copyWith(
+                                        color: isUnread
+                                            ? noticeColors.unreadTitleText
+                                            : noticeColors.readTitleText,
+                                        fontWeight: isUnread
+                                            ? FontWeight.w700
+                                            : FontWeight.w500,
+                                      ),
+                                ),
+                                const SizedBox(height: AppSpacing.xs),
+                                Text(
+                                  '$formattedTime · $categoryLabel',
+                                  style: context.textTheme.bodySmall?.copyWith(
+                                    color: noticeColors.metadataText,
                                   ),
-                                  const SizedBox(height: AppSpacing.xs),
-                                  Text(
-                                    '$formattedTime · $categoryLabel',
-                                    style: context.textTheme.bodySmall
-                                        ?.copyWith(
-                                          color: noticeColors.metadataText,
-                                        ),
-                                  ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                            const SizedBox(width: AppSpacing.sm),
-                            Row(
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          Padding(
+                            padding: const EdgeInsets.only(top: AppSpacing.xxs),
+                            child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: <Widget>[
                                 if (isUnread) ...<Widget>[
@@ -133,61 +153,80 @@ class NoticeCard extends StatelessWidget {
                                       'new_badge_${notice.id}',
                                     ),
                                   ),
-                                  const SizedBox(width: AppSpacing.xs),
+                                  const SizedBox(width: AppSpacing.xs + 2),
                                 ],
-                                AnimatedRotation(
-                                  turns: isExpanded ? 0.5 : 0.0,
+                                AnimatedContainer(
                                   duration: const Duration(milliseconds: 220),
                                   curve: Curves.easeOutCubic,
-                                  child: Icon(
-                                    Icons.keyboard_arrow_down_rounded,
-                                    size: 22,
-                                    color: noticeColors.metadataText,
+                                  width: 28,
+                                  height: 28,
+                                  decoration: BoxDecoration(
+                                    color: isExpanded
+                                        ? context.colorScheme.primary
+                                              .withValues(alpha: 0.10)
+                                        : Colors.transparent,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: AnimatedRotation(
+                                    turns: isExpanded ? 0.5 : 0.0,
+                                    duration: const Duration(milliseconds: 220),
+                                    curve: Curves.easeOutCubic,
+                                    child: Icon(
+                                      Icons.keyboard_arrow_down_rounded,
+                                      size: 20,
+                                      color: isExpanded
+                                          ? context.colorScheme.primary
+                                          : noticeColors.metadataText,
+                                    ),
                                   ),
                                 ),
                               ],
                             ),
-                          ],
-                        ),
-                        AnimatedSize(
-                          duration: const Duration(milliseconds: 240),
-                          curve: Curves.easeOutCubic,
-                          alignment: Alignment.topCenter,
-                          child: isExpanded
-                              ? Padding(
-                                  padding: const EdgeInsets.only(
-                                    top: AppSpacing.md,
+                          ),
+                        ],
+                      ),
+                      AnimatedSize(
+                        duration: const Duration(milliseconds: 240),
+                        curve: Curves.easeOutCubic,
+                        alignment: Alignment.topCenter,
+                        child: isExpanded
+                            ? Padding(
+                                padding: const EdgeInsets.only(
+                                  top: AppSpacing.md + 2,
+                                ),
+                                child: Container(
+                                  width: double.infinity,
+                                  padding: const EdgeInsets.all(
+                                    AppSpacing.md + 2,
                                   ),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: <Widget>[
-                                      Divider(
-                                        height: 1,
-                                        color: noticeColors.readCardBorder,
-                                      ),
-                                      const SizedBox(height: AppSpacing.md),
-                                      Text(
-                                        body,
-                                        key: ValueKey<String>(
-                                          'notice_body_${notice.id}',
+                                  decoration: BoxDecoration(
+                                    color: noticeColors.expandedBodyBackground,
+                                    borderRadius: BorderRadius.circular(
+                                      AppSpacing.radiusMd,
+                                    ),
+                                    border: Border.all(
+                                      color: noticeColors.readCardBorder,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    body,
+                                    key: ValueKey<String>(
+                                      'notice_body_${notice.id}',
+                                    ),
+                                    style: context.textTheme.bodyMedium
+                                        ?.copyWith(
+                                          color: noticeColors.bodyText,
                                         ),
-                                        style: context.textTheme.bodyMedium
-                                            ?.copyWith(
-                                              color: noticeColors.bodyText,
-                                            ),
-                                      ),
-                                    ],
                                   ),
-                                )
-                              : const SizedBox(width: double.infinity),
-                        ),
-                      ],
-                    ),
+                                ),
+                              )
+                            : const SizedBox(width: double.infinity),
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
@@ -205,12 +244,13 @@ class _NewNoticeBadge extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
+        horizontal: AppSpacing.sm + 1,
         vertical: AppSpacing.xxs + 1,
       ),
       decoration: BoxDecoration(
         color: noticeColors.newBadgeBackground,
         borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+        border: Border.all(color: noticeColors.newBadgeBorder),
       ),
       child: Text(
         context.tr('notices.new_badge'),

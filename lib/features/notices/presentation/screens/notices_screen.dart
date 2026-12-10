@@ -48,6 +48,13 @@ class NoticesScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         titleSpacing: AppSpacing.lg,
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: ColoredBox(
+            color: context.noticeColors.appBarDivider,
+            child: const SizedBox(height: 1, width: double.infinity),
+          ),
+        ),
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -68,6 +75,7 @@ class NoticesScreen extends ConsumerWidget {
             style: TextButton.styleFrom(
               minimumSize: const Size(64, AppSpacing.minTouchTarget),
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              shape: const StadiumBorder(),
             ),
             onPressed: canMarkAll
                 ? () => unawaited(notifier.markAllAsRead())
@@ -78,14 +86,15 @@ class NoticesScreen extends ConsumerWidget {
                 color: canMarkAll
                     ? context.colorScheme.primary
                     : context.colorScheme.onSurfaceVariant.withValues(
-                        alpha: 0.45,
+                        alpha: 0.42,
                       ),
                 fontWeight: FontWeight.w700,
               ),
             ),
           ),
-          const _PreferencesActionButton(),
           const SizedBox(width: AppSpacing.xs),
+          const _PreferencesActionButton(),
+          const SizedBox(width: AppSpacing.lg),
         ],
       ),
       body: SafeArea(
@@ -127,7 +136,17 @@ class NoticesScreen extends ConsumerWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(message),
+          content: Row(
+            children: <Widget>[
+              Icon(
+                Icons.error_outline_rounded,
+                size: 19,
+                color: context.colorScheme.error,
+              ),
+              const SizedBox(width: AppSpacing.sm + 2),
+              Expanded(child: Text(message)),
+            ],
+          ),
           action: SnackBarAction(
             label: context.tr('common.retry_upper'),
             onPressed: onRetry,
@@ -202,6 +221,7 @@ class _PreferencesActionButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final noticeColors = context.noticeColors;
     final hasArmedDebugFailure =
         kDebugMode &&
         ref.watch(
@@ -213,36 +233,73 @@ class _PreferencesActionButton extends ConsumerWidget {
           ),
         );
 
-    return IconButton(
-      key: const ValueKey<String>('preferences_action_button'),
-      tooltip: context.tr('preferences.tooltip'),
-      constraints: const BoxConstraints(
-        minWidth: AppSpacing.minTouchTarget,
-        minHeight: AppSpacing.minTouchTarget,
-      ),
-      onPressed: () => unawaited(PreferencesAndDebugSheet.show(context)),
-      icon: Stack(
-        clipBehavior: Clip.none,
-        children: <Widget>[
-          Icon(
-            Icons.tune_rounded,
-            size: 21,
-            color: context.colorScheme.onSurfaceVariant,
+    return Tooltip(
+      message: context.tr('preferences.tooltip'),
+      child: GestureDetector(
+        key: const ValueKey<String>('preferences_action_button'),
+        behavior: HitTestBehavior.opaque,
+        onTap: () => unawaited(PreferencesAndDebugSheet.show(context)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minWidth: AppSpacing.controlHeight,
+            minHeight: AppSpacing.minTouchTarget,
           ),
-          if (hasArmedDebugFailure)
-            Positioned(
-              right: -2,
-              top: -2,
-              child: Container(
-                width: 8,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: context.colorScheme.error,
-                  shape: BoxShape.circle,
+          child: Center(
+            widthFactor: 1,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: <Widget>[
+                Container(
+                  width: AppSpacing.controlHeight,
+                  height: AppSpacing.controlHeight,
+                  decoration: BoxDecoration(
+                    color: noticeColors.filterInactiveBackground,
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: noticeColors.filterInactiveBorder,
+                    ),
+                    boxShadow: noticeColors.pillShadows(isSelected: false),
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    shape: const CircleBorder(),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      customBorder: const CircleBorder(),
+                      excludeFromSemantics: true,
+                      onTap: () =>
+                          unawaited(PreferencesAndDebugSheet.show(context)),
+                      child: Center(
+                        child: Icon(
+                          Icons.tune_rounded,
+                          size: 18,
+                          color: context.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
-              ),
+                if (hasArmedDebugFailure)
+                  Positioned(
+                    right: 0,
+                    top: 0,
+                    child: Container(
+                      width: 9,
+                      height: 9,
+                      decoration: BoxDecoration(
+                        color: context.colorScheme.error,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: noticeColors.unreadCardBackground,
+                          width: 1.5,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
-        ],
+          ),
+        ),
       ),
     );
   }

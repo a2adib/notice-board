@@ -33,9 +33,12 @@ class NoticeCategoryIcon extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        border: Border.all(
+          color: foregroundColor.withValues(alpha: isRead ? 0.10 : 0.16),
+        ),
       ),
       alignment: Alignment.center,
-      child: Icon(_iconForCategory(category), size: 22, color: foregroundColor),
+      child: Icon(_iconForCategory(category), size: 21, color: foregroundColor),
     );
   }
 

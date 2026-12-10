@@ -23,18 +23,17 @@ class PreferencesAndDebugSheet extends ConsumerWidget {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppSpacing.xl),
-        ),
-      ),
       builder: (_) => const PreferencesAndDebugSheet(),
     );
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final noticeColors = context.noticeColors;
     final currentLocale = context.locale;
+    final selectedLocale = currentLocale.languageCode == 'bn'
+        ? AppLocales.bangla
+        : AppLocales.english;
     final themeMode = ref.watch(appThemeModeProvider);
     final debugConfig = ref.watch(debugFailureSimulatorProvider);
     final debugNotifier = ref.read(debugFailureSimulatorProvider.notifier);
@@ -52,7 +51,7 @@ class PreferencesAndDebugSheet extends ConsumerWidget {
         children: <Widget>[
           Center(
             child: Container(
-              width: 40,
+              width: 38,
               height: 4,
               decoration: BoxDecoration(
                 color: context.colorScheme.outline,
@@ -71,14 +70,31 @@ class PreferencesAndDebugSheet extends ConsumerWidget {
                   ),
                 ),
               ),
-              IconButton(
-                tooltip: context.tr('common.close'),
-                onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.close_rounded),
+              Tooltip(
+                message: context.tr('common.close'),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+                  onTap: () => Navigator.of(context).pop(),
+                  child: Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      color: noticeColors.sheetGroupBackground,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: noticeColors.readCardBorder),
+                    ),
+                    alignment: Alignment.center,
+                    child: Icon(
+                      Icons.close_rounded,
+                      size: 18,
+                      color: context.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.lg),
           Text(
             context.tr('preferences.language_label'),
             style: context.textTheme.labelLarge?.copyWith(
@@ -86,25 +102,19 @@ class PreferencesAndDebugSheet extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          SegmentedButton<Locale>(
-            segments: <ButtonSegment<Locale>>[
-              ButtonSegment<Locale>(
+          _ConcentricSegmentedTrack<Locale>(
+            options: <({Locale value, String label})>[
+              (
                 value: AppLocales.english,
-                label: Text(context.tr('preferences.english')),
+                label: context.tr('preferences.english'),
               ),
-              ButtonSegment<Locale>(
+              (
                 value: AppLocales.bangla,
-                label: Text(context.tr('preferences.bangla')),
+                label: context.tr('preferences.bangla'),
               ),
             ],
-            selected: <Locale>{
-              currentLocale.languageCode == 'bn'
-                  ? AppLocales.bangla
-                  : AppLocales.english,
-            },
-            onSelectionChanged: (selection) {
-              unawaited(context.setLocale(selection.first));
-            },
+            selectedValue: selectedLocale,
+            onSelected: (locale) => unawaited(context.setLocale(locale)),
           ),
           const SizedBox(height: AppSpacing.lg),
           Text(
@@ -114,34 +124,30 @@ class PreferencesAndDebugSheet extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          SegmentedButton<ThemeMode>(
-            segments: <ButtonSegment<ThemeMode>>[
-              ButtonSegment<ThemeMode>(
+          _ConcentricSegmentedTrack<ThemeMode>(
+            options: <({ThemeMode value, String label})>[
+              (
                 value: ThemeMode.system,
-                label: Text(context.tr('preferences.theme_system')),
+                label: context.tr('preferences.theme_system'),
               ),
-              ButtonSegment<ThemeMode>(
+              (
                 value: ThemeMode.light,
-                label: Text(context.tr('preferences.theme_light')),
+                label: context.tr('preferences.theme_light'),
               ),
-              ButtonSegment<ThemeMode>(
+              (
                 value: ThemeMode.dark,
-                label: Text(context.tr('preferences.theme_dark')),
+                label: context.tr('preferences.theme_dark'),
               ),
             ],
-            selected: <ThemeMode>{themeMode},
-            onSelectionChanged: (selection) {
+            selectedValue: themeMode,
+            onSelected: (mode) {
               unawaited(
-                ref
-                    .read(appThemeModeProvider.notifier)
-                    .setThemeMode(selection.first),
+                ref.read(appThemeModeProvider.notifier).setThemeMode(mode),
               );
             },
           ),
           if (showDebugSection) ...<Widget>[
             const SizedBox(height: AppSpacing.xl),
-            const Divider(),
-            const SizedBox(height: AppSpacing.md),
             Text(
               context.tr('debug.section_title'),
               style: context.textTheme.titleSmall?.copyWith(
@@ -154,39 +160,172 @@ class PreferencesAndDebugSheet extends ConsumerWidget {
               context.tr('debug.section_subtitle'),
               style: context.textTheme.bodySmall,
             ),
-            const SizedBox(height: AppSpacing.sm),
-            SwitchListTile(
-              key: const ValueKey<String>('debug_fail_next_load_switch'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(context.tr('debug.fail_next_load')),
-              subtitle: Text(context.tr('debug.fail_next_load_hint')),
-              value: debugConfig.failNextLoad,
-              onChanged: (value) {
-                debugNotifier.setFailNextLoad(enabled: value);
-              },
-            ),
-            SwitchListTile(
-              key: const ValueKey<String>('debug_fail_next_single_switch'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(context.tr('debug.fail_next_single_save')),
-              subtitle: Text(context.tr('debug.fail_next_single_save_hint')),
-              value: debugConfig.failNextIndividualSave,
-              onChanged: (value) {
-                debugNotifier.setFailNextIndividualSave(enabled: value);
-              },
-            ),
-            SwitchListTile(
-              key: const ValueKey<String>('debug_fail_next_bulk_switch'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(context.tr('debug.fail_next_bulk_save')),
-              subtitle: Text(context.tr('debug.fail_next_bulk_save_hint')),
-              value: debugConfig.failNextMarkAllSave,
-              onChanged: (value) {
-                debugNotifier.setFailNextMarkAllSave(enabled: value);
-              },
+            const SizedBox(height: AppSpacing.md),
+            Material(
+              color: noticeColors.sheetGroupBackground,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                side: BorderSide(color: noticeColors.readCardBorder),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  SwitchListTile(
+                    key: const ValueKey<String>('debug_fail_next_load_switch'),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                      vertical: AppSpacing.xxs,
+                    ),
+                    title: Text(
+                      context.tr('debug.fail_next_load'),
+                      style: context.textTheme.titleSmall,
+                    ),
+                    subtitle: Text(
+                      context.tr('debug.fail_next_load_hint'),
+                      style: context.textTheme.bodySmall,
+                    ),
+                    value: debugConfig.failNextLoad,
+                    onChanged: (value) {
+                      debugNotifier.setFailNextLoad(enabled: value);
+                    },
+                  ),
+                  Divider(height: 1, color: noticeColors.readCardBorder),
+                  SwitchListTile(
+                    key: const ValueKey<String>(
+                      'debug_fail_next_single_switch',
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                      vertical: AppSpacing.xxs,
+                    ),
+                    title: Text(
+                      context.tr('debug.fail_next_single_save'),
+                      style: context.textTheme.titleSmall,
+                    ),
+                    subtitle: Text(
+                      context.tr('debug.fail_next_single_save_hint'),
+                      style: context.textTheme.bodySmall,
+                    ),
+                    value: debugConfig.failNextIndividualSave,
+                    onChanged: (value) {
+                      debugNotifier.setFailNextIndividualSave(enabled: value);
+                    },
+                  ),
+                  Divider(height: 1, color: noticeColors.readCardBorder),
+                  SwitchListTile(
+                    key: const ValueKey<String>('debug_fail_next_bulk_switch'),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                      vertical: AppSpacing.xxs,
+                    ),
+                    title: Text(
+                      context.tr('debug.fail_next_bulk_save'),
+                      style: context.textTheme.titleSmall,
+                    ),
+                    subtitle: Text(
+                      context.tr('debug.fail_next_bulk_save_hint'),
+                      style: context.textTheme.bodySmall,
+                    ),
+                    value: debugConfig.failNextMarkAllSave,
+                    onChanged: (value) {
+                      debugNotifier.setFailNextMarkAllSave(enabled: value);
+                    },
+                  ),
+                ],
+              ),
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Full-width segmented selector using concentric corner radii (12px outer track
+/// with 4px inset padding -> 8px inner segment pill + soft elevation shadow).
+class _ConcentricSegmentedTrack<T> extends StatelessWidget {
+  const _ConcentricSegmentedTrack({
+    required this.options,
+    required this.selectedValue,
+    required this.onSelected,
+  });
+
+  final List<({T value, String label})> options;
+  final T selectedValue;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final noticeColors = context.noticeColors;
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.xs),
+      decoration: BoxDecoration(
+        color: noticeColors.sheetGroupBackground,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        border: Border.all(color: noticeColors.readCardBorder),
+      ),
+      child: Row(
+        children: <Widget>[
+          for (final option in options)
+            Expanded(
+              child: _SegmentOption(
+                label: option.label,
+                isSelected: option.value == selectedValue,
+                onTap: () => onSelected(option.value),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SegmentOption extends StatelessWidget {
+  const _SegmentOption({
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final noticeColors = context.noticeColors;
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOutCubic,
+        constraints: const BoxConstraints(minHeight: 40),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: isSelected
+              ? noticeColors.unreadCardBackground
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+          border: isSelected
+              ? Border.all(color: noticeColors.unreadCardBorder)
+              : null,
+          boxShadow: isSelected
+              ? noticeColors.pillShadows(isSelected: false)
+              : null,
+        ),
+        child: Text(
+          label,
+          style: context.textTheme.labelLarge?.copyWith(
+            color: isSelected
+                ? context.colorScheme.primary
+                : context.colorScheme.onSurfaceVariant,
+            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+          ),
+        ),
       ),
     );
   }

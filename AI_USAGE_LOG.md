@@ -124,3 +124,19 @@ This file transparently documents the actual user prompts and engineering decisi
 3. **Comprehensive Documentation & Final Quality Gate:**
    - Authored the complete 15-section `README.md` covering setup, architecture, Mock API contracts, rollback testing guide, localization, architectural decisions, intentionally cut bonus features, and future roadmap.
    - Executed final `flutter pub get`, `dart run build_runner build`, `dart format .`, `flutter analyze`, and `flutter test`.
+
+---
+
+## Post-Phase 6: Micro-Detail UI Refinement (Shadows, Concentric Radii & Keylines)
+
+### Prompt 8
+> `Refine all small details and designs where small shadows and corners all need to be fix`
+
+### What Was Implemented
+1. **Multi-Layered Semantic Shadows (`NoticeThemeColors`):**
+   - Added state-aware `cardShadows(isUnread:, isExpanded:)` and `pillShadows(isSelected:)` in `NoticeThemeColors` for both Light and Dark themes (ambient + primary cyan-tinted drop shadows on unread/expanded cards and active pills, subdued flat elevation on read cards).
+2. **Concentric Corner Radii & Inset Unread Capsule (`NoticeCard`, `PreferencesAndDebugSheet`):**
+   - Applied concentric corner radii (`16px` outer card -> `15px` inner `Material` ripple clip -> `12px` category icon & `12px` expanded body surface; `12px` segmented track with `4px` inset -> `8px` active pill) so ink splashes and inner fills never bleed into `1px` borders.
+   - Inset the vertical unread indicator (`top: 18, bottom: 18, width: 3.5`) along the straight left edge so it never clips into the `16px` rounded corners.
+3. **Strict `16px` Keyline Alignment, Pill Ripples & Halo Polish:**
+   - Added a `1px` `AppBar` bottom divider, aligned AppBar actions/filter pills/cards to a unified `16px` horizontal grid, added clipped `StadiumBorder`/`CircleBorder` ripples on filter and toolbar pills, added double-ring halos to empty/error states, and re-verified `flutter analyze` (`No issues found!`) and all `38` automated tests.

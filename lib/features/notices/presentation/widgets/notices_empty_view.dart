@@ -12,6 +12,7 @@ class NoticesEmptyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final noticeColors = context.noticeColors;
     final isNoNotices = variant == NoticesEmptyVariant.noNotices;
     final titleKey = isNoNotices
         ? 'notices.empty.no_notices_title'
@@ -35,17 +36,35 @@ class NoticesEmptyView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
                 Container(
-                  width: 84,
-                  height: 84,
+                  width: 96,
+                  height: 96,
                   decoration: BoxDecoration(
-                    color: context.noticeColors.emptyIllustrationBackground,
+                    color: noticeColors.emptyIllustrationHalo,
                     shape: BoxShape.circle,
+                    border: Border.all(
+                      color: context.colorScheme.primary.withValues(
+                        alpha: 0.10,
+                      ),
+                    ),
                   ),
                   alignment: Alignment.center,
-                  child: Icon(
-                    iconData,
-                    size: 38,
-                    color: context.colorScheme.primary,
+                  child: Container(
+                    width: 68,
+                    height: 68,
+                    decoration: BoxDecoration(
+                      color: noticeColors.emptyIllustrationBackground,
+                      shape: BoxShape.circle,
+                      boxShadow: noticeColors.cardShadows(
+                        isUnread: false,
+                        isExpanded: false,
+                      ),
+                    ),
+                    alignment: Alignment.center,
+                    child: Icon(
+                      iconData,
+                      size: 32,
+                      color: context.colorScheme.primary,
+                    ),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xl),
