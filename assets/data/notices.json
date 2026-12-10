@@ -1,0 +1,124 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Half-yearly exam routine published",
+      "title_bn": "অর্ধবার্ষিক পরীক্ষার রুটিন প্রকাশিত",
+      "body_en": "The half-yearly examination schedule for Classes 9 and 10 is now live. Download your subject-wise dates from the routine section and check room assignments before Sunday.",
+      "body_bn": "নবম ও দশম শ্রেণির অর্ধবার্ষিক পরীক্ষার সময়সূচি প্রকাশিত হয়েছে। রুটিন বিভাগ থেকে বিষয়ভিত্তিক তারিখ দেখে নিন এবং রবিবারের আগে কক্ষ নম্বর যাচাই করুন।",
+      "published_at": "08:30:00",
+      "is_read": false
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "Physics doubt-solving live session",
+      "title_bn": "পদার্থবিজ্ঞান ডাউট-সলভিং লাইভ সেশন",
+      "body_en": "Join tonight's interactive Physics session at 8:00 PM covering Chapter 4 (Work, Power, and Energy). Submit your questions in advance so the instructor can solve them live.",
+      "body_bn": "আজ রাত ৮:০০টায় অধ্যায় ৪ (কাজ, ক্ষমতা ও শক্তি) এর ওপর বিশেষ ইন্টারেক্টিভ পদার্থবিজ্ঞান ক্লাসে যুক্ত হোন। শিক্ষকের লাইভ সমাধানের জন্য আপনার প্রশ্ন আগে থেকেই জমা দিন।",
+      "published_at": "10:15:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Digital library maintenance tonight",
+      "title_bn": "আজ রাতে ডিজিটাল লাইব্রেরি রক্ষণাবেক্ষণ",
+      "body_en": "PDF lecture notes and practice sheets will be briefly unavailable tonight from 11:30 PM to 12:30 AM for scheduled server maintenance. Downloaded notes will still work offline.",
+      "body_bn": "নির্ধারিত সার্ভার রক্ষণাবেক্ষণের কারণে আজ রাত ১১:৩০টা থেকে ১২:৩০টা পর্যন্ত পিডিএফ লেকচার নোট ও প্র্যাকটিস শিট সাময়িকভাবে বন্ধ থাকবে। ডাউনলোড করা নোট অফলাইনে পড়া যাবে।",
+      "published_at": "12:40:00",
+      "is_read": false
+    },
+    {
+      "id": "n_009",
+      "category": "classes",
+      "title_en": "Higher Math worksheet uploaded",
+      "title_bn": "উচ্চতর গণিতের ওয়ার্কশিট আপলোড হয়েছে",
+      "body_en": "A new practice worksheet on Trigonometry with step-by-step hints has been added to your course materials. Complete it before Thursday's review class.",
+      "body_bn": "ত্রিকোণমিতির ওপর ধাপে ধাপে সমাধান-সংকেতসহ একটি নতুন অনুশীলন ওয়ার্কশিট কোর্স ম্যাটেরিয়ালে যুক্ত করা হয়েছে। বৃহস্পতিবারের রিভিউ ক্লাসের আগে এটি সম্পন্ন করুন।",
+      "published_at": "14:20:00",
+      "is_read": true
+    },
+    {
+      "id": "n_010",
+      "category": "exams",
+      "title_en": "Weekly Chemistry quiz results ready",
+      "title_bn": "সাপ্তাহিক রসায়ন কুইজের ফলাফল প্রকাশিত",
+      "body_en": "Scores and answer explanations for Weekly Chemistry Quiz 5 have been published. Review your incorrect answers to strengthen weak topics ahead of the monthly test.",
+      "body_bn": "সাপ্তাহিক রসায়ন কুইজ ৫-এর নম্বর ও উত্তরসহ ব্যাখ্যা প্রকাশিত হয়েছে। মাসিক পরীক্ষার আগে দুর্বল অধ্যায়গুলো ঝালিয়ে নিতে ভুল উত্তরগুলো পর্যালোচনা করুন।",
+      "published_at": "15:10:00",
+      "is_read": false
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Parent-teacher online briefing",
+      "title_bn": "অভিভাবক-শিক্ষক অনলাইন মতবিনিময় সভা",
+      "body_en": "An online progress briefing for guardians will take place this Friday at 5:00 PM. Please share the meeting schedule with your parents so they can attend on time.",
+      "body_bn": "আগামী শুক্রবার বিকাল ৫:০০টায় অভিভাবকদের নিয়ে অনলাইন অগ্রগতি পর্যালোচনা সভা অনুষ্ঠিত হবে। সময়মতো অংশগ্রহণের জন্য সভার সময়সূচি আপনার অভিভাবককে জানিয়ে দিন।",
+      "published_at": "18:05:00",
+      "is_read": true
+    },
+    {
+      "id": "n_012",
+      "category": "exams",
+      "title_en": "Bangla 2nd Paper mock test instructions",
+      "title_bn": "বাংলা ২য় পত্র মক টেস্টের নির্দেশনা",
+      "body_en": "The timed MCQ mock test includes 30 grammar questions in 25 minutes. Ensure a stable internet connection before tapping Start, as the timer runs continuously.",
+      "body_bn": "নির্ধারিত সময়ের এই এমসিকিউ মক টেস্টে ২৫ মিনিটে ৩০টি ব্যাকরণ প্রশ্ন থাকবে। টাইমার একটানা চলবে, তাই শুরু করার আগে স্থিতিশীল ইন্টারনেট সংযোগ নিশ্চিত করুন।",
+      "published_at": "20:30:00",
+      "is_read": true
+    }
+  ]
+}

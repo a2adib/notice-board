@@ -1,0 +1,73 @@
+{
+  "app": {
+    "title": "Student Notice Board"
+  },
+  "common": {
+    "retry": "Retry",
+    "retry_upper": "RETRY",
+    "close": "Close"
+  },
+  "notices": {
+    "title": "Notices",
+    "mark_all_read": "Mark all read",
+    "new_badge": "New",
+    "unread_count_semantics": "{} unread notices",
+    "semantics": {
+      "unread_card_hint": "Unread notice. Tap to expand and mark as read.",
+      "read_card_expand_hint": "Tap to expand notice details.",
+      "read_card_collapse_hint": "Tap to collapse notice details."
+    },
+    "filters": {
+      "all": "All",
+      "unread": "Unread"
+    },
+    "categories": {
+      "classes": "Classes",
+      "exams": "Exams",
+      "general": "General"
+    },
+    "time": {
+      "am": "AM",
+      "pm": "PM"
+    },
+    "empty": {
+      "no_notices_title": "No notices yet",
+      "no_notices_subtitle": "New notices from your school show up here.",
+      "all_caught_up_title": "You're all caught up!",
+      "all_caught_up_subtitle": "You have read every notice from your school."
+    },
+    "error": {
+      "load_failed_title": "Couldn't load notices",
+      "load_failed_subtitle": "Check your connection and try again.",
+      "cache_failed_subtitle": "We couldn't read saved notice data. Please try again.",
+      "unexpected_failed_subtitle": "Something went wrong while loading notices. Check your connection and try again.",
+      "mark_single_failed": "Couldn't mark as read",
+      "mark_all_failed": "Couldn't mark all notices as read"
+    }
+  },
+  "preferences": {
+    "tooltip": "Display & developer options",
+    "title": "Display Preferences",
+    "language_label": "Language",
+    "english": "English",
+    "bangla": "বাংলা",
+    "english_short": "EN",
+    "bangla_short": "বাং",
+    "theme_label": "Theme",
+    "theme_toggle_tooltip": "Switch theme",
+    "language_toggle_tooltip": "Switch language",
+    "theme_system": "System",
+    "theme_light": "Light",
+    "theme_dark": "Dark"
+  },
+  "debug": {
+    "section_title": "Developer Failure Simulation (One-Shot)",
+    "section_subtitle": "Arms the next matching mock API request to fail once, then automatically resets.",
+    "fail_next_load": "Fail next load",
+    "fail_next_load_hint": "Pull to refresh to trigger the error state",
+    "fail_next_single_save": "Fail next individual save",
+    "fail_next_single_save_hint": "Tap an unread notice to test optimistic rollback",
+    "fail_next_bulk_save": "Fail next mark-all-read save",
+    "fail_next_bulk_save_hint": "Tap Mark all read to test bulk rollback"
+  }
+}
